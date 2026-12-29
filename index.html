@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call of Dudu: descarga y juega con tus amigos</title>
+<meta name="description" content="Shooter en primera persona para Windows, para hasta ocho amigos y bots. Sin instalación complicada: una carpeta y a jugar.">
+<style>
+:root{--bg:#0c1017;--panel:#171c25;--ink:#f1eee8;--soft:#aab0ba;--line:#2a313d;--hot:#ff7a1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main,.in{max-width:1080px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);padding:56px 0 40px}
+h1{font-size:clamp(38px,7vw,68px);letter-spacing:.06em;line-height:1;margin:0 0 16px}
+h2{font-size:28px;margin:64px 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 14px}
+.soft,figcaption{color:var(--soft)}
+figure{margin:28px 0}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:14px;margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.two figure{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.cards div{background:var(--panel);padding:20px}
+.cards p{margin:0;color:var(--soft);font-size:16px}
+a{color:var(--hot)}
+.get{display:inline-block;background:#c8500c;color:#fff;font-weight:700;font-size:20px;text-decoration:none;padding:16px 32px;margin:12px 0 10px}
+.get:hover{background:#dd5b10}
+.get:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 24px;margin-top:24px}
+.clips figure{margin:0}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px}
+.clips h3{margin:12px 0 2px}
+.clips p{margin:0;color:var(--soft);font-size:16px}
+ol{padding-left:22px;max-width:68ch}li{margin:0 0 8px}
+kbd{background:var(--panel);border:1px solid var(--line);padding:1px 8px;font:600 15px "Segoe UI",sans-serif}
+details{border-top:1px solid var(--line);margin-top:64px;padding-top:20px}
+summary{cursor:pointer;font-size:22px;font-weight:600}
+.news{display:inline-block;color:var(--soft);font-size:14px;margin-bottom:22px}
+.news:hover{color:var(--ink)}
+#actualizaciones{margin-top:32px;scroll-margin-top:16px}
+.update{margin-top:36px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.update:last-child{border:0;padding:0}
+.update h3{font-size:26px;margin:18px 0 0}
+.update p{margin-bottom:10px}
+.update ul{margin:0;padding-left:20px;columns:2 320px;column-gap:40px}
+details h2{font-size:24px;margin-top:40px}
+footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 56px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<!-- latest -->
+<a class="news" href="#actualizaciones">Actualización 5.2: Call of Dudu. Haz clic para saber más</a>
+<!-- /latest -->
+<h1>CALL OF DUDU</h1>
+<p>Shooter en primera persona para jugar con hasta siete amigos, o contra bots. Gratis, para Windows de 64 bits.</p>
+<a class="get" href="https://github.com/ECHUSON/call-of-dudu/releases/latest/download/Instalar-CallOfDudu.exe">Descargar para Windows</a>
+<p class="soft">55 MB de descarga. No necesita cuenta ni permisos de administrador.</p>
+</div></header>
+<main>
+<figure><img src="img/menu.jpg" alt="Menú principal con un equipo de tres personajes junto a unas cajas"></figure>
+
+<h2>Así se juega</h2>
+<div class="clips">
+<figure><video src="clips/disparo.mp4" poster="clips/disparo.jpg" muted loop playsinline preload="none" aria-label="Once armas"></video><figcaption><h3>Once armas</h3><p>Cada una con su retroceso, que se aprende, y diez skins que se ganan con bajas.</p></figcaption></figure>
+<figure><video src="clips/deslizarse.mp4" poster="clips/deslizarse.jpg" muted loop playsinline preload="none" aria-label="Corre, deslízate y salta"></video><figcaption><h3>Corre, deslízate y salta</h3><p>Un toque de Shift para correr y C para deslizarte sin perder velocidad.</p></figcaption></figure>
+<figure><video src="clips/granada.mp4" poster="clips/granada.jpg" muted loop playsinline preload="none" aria-label="Arrojadizos con física"></video><figcaption><h3>Arrojadizos con física</h3><p>Granada, incendiaria, tomahawk, cegadora, aturdidora y humo. Rebotan de verdad.</p></figcaption></figure>
+<figure><video src="clips/incendiaria.mp4" poster="clips/incendiaria.jpg" muted loop playsinline preload="none" aria-label="Fuego"></video><figcaption><h3>Fuego</h3><p>Quema la zona donde cae y sigue ardiendo un poco al salir.</p></figcaption></figure>
+<figure><video src="clips/boomdogs.mp4" poster="clips/boomdogs.jpg" muted loop playsinline preload="none" aria-label="BoomDogs"></video><figcaption><h3>BoomDogs</h3><p>Racha de siete: tres perros persiguen, muerden y explotan al caer.</p></figcaption></figure>
+<figure><video src="clips/bombardeo.mp4" poster="clips/bombardeo.jpg" muted loop playsinline preload="none" aria-label="Bombardeo"></video><figcaption><h3>Bombardeo</h3><p>Racha de siete: marca tres puntos en la tableta y dispara.</p></figcaption></figure>
+<figure><video src="clips/killcam.mp4" poster="clips/killcam.jpg" muted loop playsinline preload="none" aria-label="Repetición de tu muerte"></video><figcaption><h3>Repetición de tu muerte</h3><p>Mira cómo te eliminaron desde los ojos del rival.</p></figcaption></figure>
+</div>
+
+<h2>Instalar</h2>
+<ol>
+<li>Abre <strong>Instalar-CallOfDudu.exe</strong>. Windows mostrará un aviso azul, porque el juego no tiene firma comercial: pulsa <strong>Más información</strong> y <strong>Ejecutar de todas formas</strong>.</li>
+<li>Elige dónde poner la carpeta y pulsa <strong>Instalar</strong>.</li>
+<li>Pulsa <strong>Jugar</strong>. Después, abre <strong>CallOfDudu.exe</strong> dentro de esa carpeta.</li>
+</ol>
+<p>El juego, tus opciones y tu progreso viven en esa carpeta. Para desinstalarlo, bórrala. Para actualizar, instala la versión nueva encima y conservarás tu progreso. Windows conserva aparte menos de 1 MB de registros y ajustes de pantalla que crea el motor Unity.</p>
+
+<h2>Jugar con amigos</h2>
+<ol>
+<li>Una persona pulsa <strong>Jugar por Internet</strong> y crea la sala.</li>
+<li>Comparte el código que aparece en la sala.</li>
+<li>El resto escribe el código y pulsa <strong>Entrar</strong>. Todos necesitan la misma versión.</li>
+</ol>
+
+<h2>Controles</h2>
+<div class="scroll"><table>
+<tr><td>Moverse, correr, saltar</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, <kbd>Shift</kbd>, <kbd>Espacio</kbd></td></tr>
+<tr><td>Agacharse o deslizarse</td><td><kbd>C</kbd> o <kbd>Ctrl</kbd></td></tr>
+<tr><td>Disparar, apuntar, recargar</td><td>Clic izquierdo, clic derecho, <kbd>R</kbd></td></tr>
+<tr><td>Cambiar de arma</td><td><kbd>1</kbd>, <kbd>2</kbd> o la rueda</td></tr>
+<tr><td>Arrojadizo letal y táctico</td><td><kbd>G</kbd> y <kbd>E</kbd>; clic para lanzar</td></tr>
+<tr><td>Rachas</td><td><kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd></td></tr>
+<tr><td>Abrir paquete de ayuda</td><td>Mantener <kbd>F</kbd></td></tr>
+</table></div>
+<p class="soft">Las teclas se cambian en Opciones.</p>
+
+<details>
+<summary>Cómo está hecho</summary>
+
+<h2>Disparos justos con ping alto</h2>
+<p>El jugador ve a sus rivales en el pasado. Al disparar, el servidor retrocede la física hasta lo que veía el tirador y lanza ahí el rayo. Medido contra un blanco a 16 m que se mueve a 5 m/s, con latencia simulada:</p>
+<div class="scroll"><table>
+<tr><th>Ping</th><th>Desfase del blanco</th><th>Impactos vistos</th><th>Confirmados</th></tr>
+<tr><td>15 ms</td><td>0,44 m</td><td>121</td><td>120</td></tr>
+<tr><td>93 ms</td><td>0,67 m</td><td>121</td><td>121</td></tr>
+<tr><td>166 ms</td><td>0,85 m</td><td>121</td><td>120</td></tr>
+</table></div>
+<p>Con 249 ms, tras ampliar el margen de compensación, también se confirman 120 de 121.</p>
+
+<h2>Un solo camino para personas y bots</h2>
+<p>Jugar contra bots ya es jugar online: un servidor y un cliente conviven en el mismo proceso. Los bots producen las mismas órdenes que una persona y comparten velocidad, munición, retroceso y visión. El humo también los ciega.</p>
+<div class="two">
+<figure><img src="img/dogs1.jpg" alt="Tres perros con explosivos corren hacia un enemigo"><figcaption>BoomDogs, racha de siete bajas: persiguen, muerden y explotan al caer.</figcaption></figure>
+<figure><img src="img/tablet.jpg" alt="Tableta con el mapa y puntos de bombardeo"><figcaption>El bombardeo se marca en un mapa que el jugador saca del bolsillo.</figcaption></figure>
+</div>
+
+<h2>Arte que sale del código</h2>
+<div class="cards">
+<div><h3>Superficies</h3><p>Shader HLSL propio con proyección triplanar, aristas gastadas, suciedad y relieve sin normal maps.</p></div>
+<div><h3>Luz horneada</h3><p>Un volumen por mapa guarda el cielo visible y la luz rebotada. Llega a la geometría de Entities Graphics, donde los lightmaps no llegan.</p></div>
+<div><h3>Cuerpos</h3><p>Pasos plantados e IK de dos huesos. Responden a cualquier velocidad, dirección o postura.</p></div>
+</div>
+<div class="two" style="margin-top:28px">
+<figure><img src="img/gun7.jpg" alt="Francotirador con skin de diamante en primera persona"><figcaption>SR-10 con la skin de diamante, la última de diez.</figcaption></figure>
+<figure><img src="img/class4.jpg" alt="Pantalla de skins de la clase"><figcaption>Las skins se desbloquean con bajas; a la cabeza cuentan doble.</figcaption></figure>
+</div>
+
+<h2>Qué se puede jugar</h2>
+<p>Once armas, seis arrojadizos con físicas propias, seis rachas, tres mapas y dos modos. Hay salas por Internet con código, red local, reconexión y repetición de cada muerte desde los ojos del rival.</p>
+<figure><img src="img/class0.jpg" alt="Editor de clases con ocho armas primarias"><figcaption>Cada clase combina armas, arrojadizos, rachas y skins.</figcaption></figure>
+
+<h2>Cómo se comprueba</h2>
+<p>109 tests automáticos cubren daño, físicas, rachas, sala y progreso, y verifican con rayos que nadie aparezca a la vista de un rival. Las partidas se prueban además con dos procesos reales.</p>
+</details>
+
+<details id="actualizaciones">
+<summary>Todas las actualizaciones</summary>
+<!-- history -->
+<article class="update">
+<img src="img/updates/5.2.jpg" width="1600" height="900" loading="lazy" alt="Captura de la actualización 5.2 Call of Dudu">
+<h3>5.2 · Call of Dudu</h3>
+<p class="soft">Versión actual · 29 de diciembre de 2026</p>
+<p>Nombre nuevo, disparos reales y un instalador para compartir el juego.</p>
+<ul><li>El juego pasa a llamarse Call of Dudu</li><li>Disparos y explosiones hechos con grabaciones reales</li><li>Instalador portátil: una carpeta y nada más</li><li>Opciones, clases y progreso guardados junto al juego</li><li>Novedades en el menú y página de descarga</li></ul>
+</article>
+<article class="update">
+<img src="img/updates/5.1.jpg" width="1600" height="900" loading="lazy" alt="Captura de la actualización 5.1 Arsenal">
+<h3>5.1 · Arsenal</h3>
+<p class="soft">29 de diciembre de 2026</p>
+<p>Más armas, arrojadizos con física y tres rachas nuevas.</p>
+<ul><li>Once armas, cuatro de ellas nuevas</li><li>Diez skins por arma que se ganan con bajas</li><li>Granada, incendiaria, tomahawk, cegadora, aturdidora y humo</li><li>Rachas: paquete de ayuda, Stamina UP y BoomDogs</li><li>Pantallas de progreso y rendimiento al terminar</li></ul>
+</article>
+<article class="update">
+<img src="img/updates/5.0.jpg" width="1600" height="900" loading="lazy" alt="Captura de la actualización 5.0 Repetición">
+<h3>5.0 · Repetición</h3>
+<p class="soft">29 de diciembre de 2026</p>
+<p>Mira cómo te eliminaron y ajusta el juego a tu gusto.</p>
+<ul><li>Repetición de tu muerte desde los ojos del rival</li><li>Minimapa que gira con tu mirada</li><li>Rachas: radar, blindaje y bombardeo</li><li>Opciones de ratón, teclas, mira, gráficos y sonido</li><li>Tres mapas con más detalle</li></ul>
+</article>
+<article class="update">
+<img src="img/updates/4.6.jpg" width="1600" height="900" loading="lazy" alt="Captura de la actualización 4.6 Clases">
+<h3>4.6 · Clases</h3>
+<p class="soft">29 de diciembre de 2026</p>
+<p>Arma tu propio equipo antes de cada partida.</p>
+<ul><li>Cuatro clases editables</li><li>Tres pistolas: simple, revólver y rápida</li><li>Correr con un solo toque de Shift</li><li>Apariciones protegidas de la vista del rival</li></ul>
+</article>
+<article class="update">
+<img src="img/updates/4.5.jpg" width="1600" height="900" loading="lazy" alt="Captura de la actualización 4.5 Sala">
+<h3>4.5 · Sala</h3>
+<p class="soft">28 de diciembre de 2026</p>
+<p>Una sala de espera para decidir juntos cómo se juega.</p>
+<ul><li>Sala con equipos, bots y ajustes de partida</li><li>Modo todos contra todos</li><li>Mapas nuevos: Muelle y Ruinas</li><li>Aviso si alguien no está listo</li></ul>
+</article>
+<article class="update">
+<img src="img/updates/4.0.jpg" width="1600" height="900" loading="lazy" alt="Captura de la actualización 4.0 Online">
+<h3>4.0 · Online</h3>
+<p class="soft">25 de diciembre de 2026</p>
+<p>Partidas por Internet con un código de sala.</p>
+<ul><li>Menú principal</li><li>Salas por Internet con código y partidas en red local</li><li>Hasta ocho personas; los bots ocupan los huecos</li><li>Reconexión durante 30 segundos si se corta la conexión</li></ul>
+</article>
+<article class="update">
+<img src="img/updates/3.0.jpg" width="1181" height="664" loading="lazy" alt="Captura de la actualización 3.0 Superficies">
+<h3>3.0 · Superficies</h3>
+<p class="soft">20 de diciembre de 2026</p>
+<p>El mapa y los personajes dejan de ser bloques lisos.</p>
+<ul><li>Hormigón, yeso, metal y madera con desgaste</li><li>Personajes que caminan y se agachan por cálculo</li><li>Chispas, astillas, polvo y marcas de bala</li></ul>
+</article>
+<article class="update">
+<img src="img/updates/2.0.jpg" width="1181" height="664" loading="lazy" alt="Captura de la actualización 2.0 Cuatro armas">
+<h3>2.0 · Cuatro armas</h3>
+<p class="soft">20 de diciembre de 2026</p>
+<p>Fusil, subfusil, escopeta y francotirador.</p>
+<ul><li>Cuatro armas con su propio patrón de retroceso</li><li>Agacharse y deslizarse</li><li>Mira telescópica</li></ul>
+</article>
+<article class="update">
+<img src="img/updates/1.0.jpg" width="1181" height="664" loading="lazy" alt="Captura de la actualización 1.0 Primera partida">
+<h3>1.0 · Primera partida</h3>
+<p class="soft">20 de diciembre de 2026</p>
+<p>El primer duelo por equipos contra bots.</p>
+<ul><li>Duelo de cuatro contra cuatro</li><li>Bots que patrullan, buscan y disparan</li><li>Servidor que valida cada disparo</li></ul>
+</article>
+<!-- /history -->
+</details>
+</main>
+<footer><div class="in">Unity 6.6, Netcode for Entities, URP, UI Toolkit y Unity Relay. Nombres, modelos y mapas propios.</div></footer>
+<script>
+// The link at the top opens the history before jumping to it.
+const news = document.getElementById("actualizaciones");
+const showNews = () => { if (location.hash === "#actualizaciones") { news.open = true; news.scrollIntoView(); } };
+addEventListener("hashchange", showNews);
+document.querySelector(".news").addEventListener("click", () => setTimeout(showNews));
+showNews();
+
+// Clips play only while visible, and stay still for people who prefer less motion.
+const clips = document.querySelectorAll('video');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) clips.forEach(v => { v.controls = true; });
+else {
+  const seen = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? e.target.play().catch(error => { if (error.name === "NotAllowedError") e.target.controls = true; }) : e.target.pause()), { threshold: 0.3 });
+  clips.forEach(v => seen.observe(v));
+}
+</script>
+</body>
+</html>
