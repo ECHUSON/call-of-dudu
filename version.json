@@ -11,5 +11,11 @@
   "Aviso de daño con dirección: azul en el blindaje, rojo en la salud",
   "Al terminar ves a tu némesis, a quién dominaste y el detalle por arma",
   "DM-5 con mira ACOG, escopetas más fuertes y cuchillo más veloz"
- ]
+ ],
+ "mac": {
+  "version": "6.1",
+  "url": "https://github.com/ECHUSON/call-of-dudu/releases/download/v6.1/CallOfDudu-Mac.zip",
+  "size": 151204786,
+  "sha256": "503766665c216d3b6a689f2b26c2cb984c2bba64e73c1a6bf8340a0407249824"
+ }
 }
