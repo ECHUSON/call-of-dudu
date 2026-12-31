@@ -5,109 +5,232 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Call of Dudu: descarga y juega con tus amigos</title>
 <meta name="description" content="Shooter en primera persona para Windows, para hasta ocho amigos y bots. Sin instalación complicada: una carpeta y a jugar.">
+<meta name="theme-color" content="#0d0f13">
+<link rel="preload" href="fuentes/DuduMarca-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-:root{--bg:#0c1017;--panel:#171c25;--ink:#f1eee8;--soft:#aab0ba;--line:#2a313d;--hot:#ff7a1f}
+@font-face{font-family:Marca;src:url(fuentes/DuduMarca-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Titular;src:url(fuentes/DuduTitular-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Dudu;src:url(fuentes/Dudu-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Dudu;src:url(fuentes/Dudu-Bold.ttf);font-weight:700;font-display:swap}
+:root{--night:#0d0f13;--plate:#1a1e24;--line:#343a43;--bone:#eeebe2;--soft:#b9b6ac;--signal:#ff7a1a;--ink:#140e08;--alfa:#5cc4f2;--bravo:#ff6b5e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
-main,.in{max-width:1080px;margin:auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);padding:56px 0 40px}
-h1{font-size:clamp(38px,7vw,68px);letter-spacing:.06em;line-height:1;margin:0 0 16px}
-h2{font-size:28px;margin:64px 0 12px}
-h3{font-size:18px;margin:0 0 6px}
-p{max-width:68ch;margin:0 0 14px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night) url(img/fondo.jpg) center top/760px;color:var(--bone);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+.column{max-width:1040px;margin:auto;background:rgba(13,15,19,.965);border-inline:1px solid var(--line)}
+section,.row,details{padding-inline:clamp(20px,4.5vw,48px)}
+section{padding-top:56px}
+h1,h2,h3,.get,nav a,summary,.pause{font-family:Titular,"Bahnschrift","Arial Narrow",sans-serif;font-weight:700}
+h2{font-size:38px;line-height:1.05;margin:0 0 18px;text-transform:uppercase;letter-spacing:.01em}
+h2::after{content:"";display:block;width:72px;height:4px;background:var(--signal);margin-top:10px}
+h3{font-size:24px;line-height:1.15;margin:0 0 4px}
+p{max-width:66ch;margin:0 0 14px}
+a{color:var(--signal)}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px;border-radius:4px}
 .soft,figcaption{color:var(--soft)}
-figure{margin:28px 0}
-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
-figcaption{font-size:14px;margin-top:8px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
-.two figure{margin:0}
+.alfa{color:var(--alfa)}.bravo{color:var(--bravo)}
+img,video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#000}
+figure{margin:0}
+figcaption{margin-top:10px;font-size:16px}
+figcaption h3{color:var(--bone)}
+figcaption p{margin:0}
+
+nav{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:14px;border-bottom:1px solid var(--line)}
+nav a{color:var(--bone);text-decoration:none;font-size:20px;letter-spacing:.03em;padding:6px 0;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--signal)}
+
+.cover{position:relative;aspect-ratio:2.05;min-height:300px;width:100%;overflow:hidden;background:url(img/equipo.jpg) 72% 62%/cover;border-bottom:4px solid var(--signal)}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,10,13,.86),rgba(9,10,13,.45) 42%,transparent 66%),linear-gradient(0deg,rgba(9,10,13,.55),transparent 40%)}
+h1{position:absolute;left:clamp(20px,4.5vw,48px);bottom:clamp(20px,5vw,52px);margin:0;font-family:Marca,Titular,sans-serif;font-size:clamp(46px,9.4vw,106px);line-height:.92;letter-spacing:.01em}
+h1 span{display:block}
+h1 span+span{color:var(--signal);font-size:1.72em}
+
+.start{display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:center;padding-block:36px 40px;border-bottom:1px solid var(--line)}
+.start p{margin:0}
+.lead{font-size:21px;line-height:1.5}
+.go{display:flex;flex-direction:column;align-items:stretch;width:360px}
+.news{color:var(--soft);font-size:15px;margin-bottom:10px}
+.news:hover{color:var(--bone)}
+.get{display:block;background:var(--signal);color:var(--ink);font-size:29px;line-height:1;text-align:center;text-decoration:none;padding:20px 30px 18px;border-radius:10px}
+.get:hover{background:#ff9444}
+.go .soft{font-size:14px;margin-top:10px}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:48px;align-items:start}
+.about h2{margin-top:48px}.about h2:first-child{margin-top:0}
+.shots{display:grid;gap:32px}
+.pause{justify-self:end;background:none;color:var(--bone);border:1px solid var(--line);border-radius:8px;font-size:18px;padding:8px 14px;cursor:pointer}
+.pause:hover{border-color:var(--bone)}
+.pack{list-style:none;padding:0;margin:0}
+.pack li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.pack b{font:700 34px/1 Titular,sans-serif;color:var(--signal);text-align:right}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;padding:9px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}
+dd{margin:0}
+kbd{display:inline-block;background:var(--bone);color:var(--ink);border-radius:4px;padding:0 8px;font:700 15px/24px Dudu,"Segoe UI",sans-serif}
+
+.log{list-style:none;padding:0;margin:0}
+.log li{padding:11px 0;border-bottom:1px solid var(--line)}
+.log b{font:700 22px/1.2 Titular,sans-serif}
+.log span{color:var(--soft);font-size:15px;float:right;line-height:26px}
+.log p{margin:2px 0 0;color:var(--soft);font-size:16px}
+
+.steps{list-style:none;padding:0;margin:0;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 36px}
+.steps li{counter-increment:n}
+.steps li::before{content:counter(n);display:block;font:700 52px/1 Titular,sans-serif;color:var(--signal);margin-bottom:6px}
+.note{margin-top:22px}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:28px 48px}
+.faq p{margin:0;color:var(--soft)}
+
+details{margin-top:56px;border-top:1px solid var(--line);padding-block:22px}
+details+details{margin-top:0}
+summary{cursor:pointer;font-size:30px;list-style-position:outside}
+summary:hover{color:var(--signal)}
+details h3{font-size:28px;margin:44px 0 10px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;margin:16px 0;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
 th{color:var(--soft);font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
-.cards div{background:var(--panel);padding:20px}
-.cards p{margin:0;color:var(--soft);font-size:16px}
-a{color:var(--hot)}
-.get{display:inline-block;background:#c8500c;color:#fff;font-weight:700;font-size:20px;text-decoration:none;padding:16px 32px;margin:0 0 10px;border-radius:10px}
-.get:hover{background:#dd5b10}
-.get:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 24px;margin-top:24px}
-.clips figure{margin:0}
-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px}
-.clips h3{margin:12px 0 2px}
-.clips p{margin:0;color:var(--soft);font-size:16px}
-ol{padding-left:22px;max-width:68ch}li{margin:0 0 8px}
-kbd{background:var(--panel);border:1px solid var(--line);padding:1px 8px;font:600 15px "Segoe UI",sans-serif}
-details{border-top:1px solid var(--line);margin-top:64px;padding-top:20px}
-summary{cursor:pointer;font-size:22px;font-weight:600}
-.news{display:table;color:var(--soft);font-size:14px;margin:22px 0 10px}
-.news:hover{color:var(--ink)}
-#actualizaciones{margin-top:32px;scroll-margin-top:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px;margin:24px 0}
+#actualizaciones{scroll-margin-top:12px}
 .update{margin-top:36px;padding-bottom:36px;border-bottom:1px solid var(--line)}
-.update:last-child{border:0;padding:0}
-.update h3{font-size:26px;margin:18px 0 0}
+.update:last-child{border:0;padding-bottom:0}
+.update h3{font-size:32px;margin:18px 0 0}
 .update p{margin-bottom:10px}
 .update ul{margin:0;padding-left:20px;columns:2 320px;column-gap:40px}
-details h2{font-size:24px;margin-top:40px}
-footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 56px;color:var(--soft)}
+.update li{margin-bottom:6px;break-inside:avoid}
+footer{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--soft);font-size:15px}
+footer p{margin:0 0 6px}
+
+@media (max-width:820px){
+.about,.start{grid-template-columns:1fr}
+.go{width:auto}
+.cover{aspect-ratio:1.3;background-position:78% 60%}
+h2{font-size:33px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.print{display:inline;margin:0;padding:0;border:0}.print summary{display:inline;font:inherit;text-decoration:underline;list-style:none}.print summary::-webkit-details-marker{display:none}.print code{display:block;overflow-wrap:anywhere;font-size:13px;margin-top:4px}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>CALL OF DUDU</h1>
-<p>Shooter en primera persona para jugar con hasta siete amigos, o contra bots. Gratis, para Windows de 64 bits.</p>
+<div class="column">
+<nav class="row" aria-label="Partes de la página">
+<a href="#descargar">Descargar</a><a href="#instalar">Instalar</a><a href="#amigos">Jugar con amigos</a><a href="#preguntas">Preguntas</a><a href="#actualizaciones">Actualizaciones</a>
+</nav>
+<header>
+<div class="cover"><h1><span>CALL OF </span><span>DUDU</span></h1></div>
+<div class="row start" id="descargar">
+<p class="lead">Shooter en primera persona para jugar con hasta siete amigos, o contra bots. Gratis, para Windows.</p>
+<div class="go">
 <!-- latest -->
-<a class="news" href="#actualizaciones">Actualización 5.2: Call of Dudu. Haz clic para saber más</a>
+<a class="news" href="#actualizaciones">Actualización 6.1: Interfaz. Haz clic para saber más</a>
 <!-- /latest -->
 <a class="get" href="https://github.com/ECHUSON/call-of-dudu/releases/latest/download/Instalar-CallOfDudu.exe">Descargar para Windows</a>
-<p class="soft">55 MB de descarga. No necesita cuenta ni permisos de administrador.</p>
-</div></header>
-<main>
-<figure><img src="img/menu.jpg" alt="Menú principal con un equipo de tres personajes junto a unas cajas"></figure>
-
-<h2>Así se juega</h2>
-<div class="clips">
-<figure><video src="clips/disparo.mp4" poster="clips/disparo.jpg" muted loop playsinline preload="none" aria-label="Once armas"></video><figcaption><h3>Once armas</h3><p>Cada una con su retroceso, que se aprende, y diez skins que se ganan con bajas.</p></figcaption></figure>
-<figure><video src="clips/deslizarse.mp4" poster="clips/deslizarse.jpg" muted loop playsinline preload="none" aria-label="Corre, deslízate y salta"></video><figcaption><h3>Corre, deslízate y salta</h3><p>Un toque de Shift para correr y C para deslizarte sin perder velocidad.</p></figcaption></figure>
-<figure><video src="clips/granada.mp4" poster="clips/granada.jpg" muted loop playsinline preload="none" aria-label="Arrojadizos con física"></video><figcaption><h3>Arrojadizos con física</h3><p>Granada, incendiaria, tomahawk, cegadora, aturdidora y humo. Rebotan de verdad.</p></figcaption></figure>
-<figure><video src="clips/incendiaria.mp4" poster="clips/incendiaria.jpg" muted loop playsinline preload="none" aria-label="Fuego"></video><figcaption><h3>Fuego</h3><p>Quema la zona donde cae y sigue ardiendo un poco al salir.</p></figcaption></figure>
-<figure><video src="clips/boomdogs.mp4" poster="clips/boomdogs.jpg" muted loop playsinline preload="none" aria-label="BoomDogs"></video><figcaption><h3>BoomDogs</h3><p>Racha de siete: tres perros persiguen, muerden y explotan al caer.</p></figcaption></figure>
-<figure><video src="clips/bombardeo.mp4" poster="clips/bombardeo.jpg" muted loop playsinline preload="none" aria-label="Bombardeo"></video><figcaption><h3>Bombardeo</h3><p>Racha de siete: marca tres puntos en la tableta y dispara.</p></figcaption></figure>
-<figure><video src="clips/killcam.mp4" poster="clips/killcam.jpg" muted loop playsinline preload="none" aria-label="Repetición de tu muerte"></video><figcaption><h3>Repetición de tu muerte</h3><p>Mira cómo te eliminaron desde los ojos del rival.</p></figcaption></figure>
+<!-- facts -->
+<div class="soft">Versión 6.1 · 133 MB · <details class="print"><summary>Huella del archivo</summary>SHA-256: <code>2019993c1a3e83a2b0dd8473de8ca1d09635440c4145dfcccdce4074ab262e50</code></details></div>
+<!-- /facts -->
 </div>
+</div>
+</header>
+<main>
+<section class="about">
+<div>
+<h2>De qué va</h2>
+<p>Dos equipos, <b class="alfa">Alfa</b> y <b class="bravo">Bravo</b>, una lista de armas y diez minutos. Corres, te deslizas, apuntas y disparas. Si te eliminan, ves la jugada desde los ojos de quien lo hizo.</p>
+<p>También hay todos contra todos y Gun Game: cada baja te da un arma nueva y la última se gana con el cuchillo. Los bots ocupan los huecos, así que se puede jugar a cualquier hora.</p>
 
-<h2>Instalar</h2>
-<ol>
-<li>Abre <strong>Instalar-CallOfDudu.exe</strong>. Windows mostrará un aviso azul, porque el juego no tiene firma comercial: pulsa <strong>Más información</strong> y <strong>Ejecutar de todas formas</strong>.</li>
-<li>Elige dónde poner la carpeta y pulsa <strong>Instalar</strong>.</li>
-<li>Pulsa <strong>Jugar</strong>. Después, abre <strong>CallOfDudu.exe</strong> dentro de esa carpeta.</li>
-</ol>
-<p>El juego, tus opciones y tu progreso viven en esa carpeta. Para desinstalarlo, bórrala. Para actualizar, instala la versión nueva encima y conservarás tu progreso. Windows conserva aparte menos de 1 MB de registros y ajustes de pantalla que crea el motor Unity.</p>
+<h2>Lo que trae</h2>
+<ul class="pack">
+<li><b>12</b><span>armas, de fusiles a un cuchillo, con diez skins que se ganan jugando</span></li>
+<li><b>6</b><span>arrojadizos que rebotan, queman, ciegan o tapan la vista</span></li>
+<li><b>6</b><span>rachas, del radar a tres perros con explosivos</span></li>
+<li><b>4</b><span>mapas: Arena, Muelle, Ruinas y Selva</span></li>
+<li><b>3</b><span>modos: por equipos, todos contra todos y Gun Game</span></li>
+<li><b>4</b><span>clases que armas a tu gusto antes de entrar</span></li>
+</ul>
 
-<h2>Jugar con amigos</h2>
-<ol>
-<li>Una persona pulsa <strong>Jugar por Internet</strong> y crea la sala.</li>
-<li>Comparte el código que aparece en la sala.</li>
-<li>El resto escribe el código y pulsa <strong>Entrar</strong>. Todos necesitan la misma versión.</li>
-</ol>
+<h2>Qué necesitas</h2>
+<dl>
+<div><dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits</dd></div>
+<div><dt>Espacio</dt><dd><!-- space -->Unos 300 MB libres<!-- /space --></dd></div>
+<div><dt>Cuenta</dt><dd>Ninguna</dd></div>
+<div><dt>Internet</dt><dd>Solo para jugar con amigos a distancia</dd></div>
+<div><dt>Equipo modesto</dt><dd>Baja la calidad en Opciones: hay cuatro niveles</dd></div>
+</dl>
 
 <h2>Controles</h2>
-<div class="scroll"><table>
-<tr><td>Moverse, correr, saltar</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, <kbd>Shift</kbd>, <kbd>Espacio</kbd></td></tr>
-<tr><td>Agacharse o deslizarse</td><td><kbd>C</kbd> o <kbd>Ctrl</kbd></td></tr>
-<tr><td>Disparar, apuntar, recargar</td><td>Clic izquierdo, clic derecho, <kbd>R</kbd></td></tr>
-<tr><td>Cambiar de arma</td><td><kbd>1</kbd>, <kbd>2</kbd> o la rueda</td></tr>
-<tr><td>Arrojadizo letal y táctico</td><td><kbd>G</kbd> y <kbd>E</kbd>; clic para lanzar</td></tr>
-<tr><td>Rachas</td><td><kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd></td></tr>
-<tr><td>Abrir paquete de ayuda</td><td>Mantener <kbd>F</kbd></td></tr>
-</table></div>
-<p class="soft">Las teclas se cambian en Opciones.</p>
+<dl>
+<div><dt>Moverse</dt><dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dd></div>
+<div><dt>Correr</dt><dd><kbd>Shift</kbd></dd></div>
+<div><dt>Saltar</dt><dd><kbd>Espacio</kbd></dd></div>
+<div><dt>Agacharse o deslizarse</dt><dd><kbd>C</kbd> o <kbd>Ctrl</kbd></dd></div>
+<div><dt>Disparar y apuntar</dt><dd>Clic izquierdo y derecho</dd></div>
+<div><dt>Recargar</dt><dd><kbd>R</kbd></dd></div>
+<div><dt>Cambiar de arma</dt><dd><kbd>1</kbd> <kbd>2</kbd> o la rueda</dd></div>
+<div><dt>Golpe cuerpo a cuerpo</dt><dd><kbd>V</kbd></dd></div>
+<div><dt>Arrojadizos</dt><dd><kbd>G</kbd> letal, <kbd>E</kbd> táctico</dd></div>
+<div><dt>Rachas</dt><dd><kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd></dd></div>
+<div><dt>Usar o recoger</dt><dd><kbd>F</kbd></dd></div>
+<div><dt>Elegir clase al reaparecer</dt><dd><kbd>B</kbd></dd></div>
+<div><dt>Ver el mapa completo</dt><dd><kbd>M</kbd></dd></div>
+</dl>
+<p class="soft note">Todas las teclas se cambian en Opciones.</p>
+
+<h2>Novedades</h2>
+<ul class="log">
+<!-- log -->
+<li><b>6.1 · Interfaz</b> <span>31 de diciembre de 2026</span><p>Interfaz de guerra moderna con letra propia, y un botón que actualiza el juego.</p></li>
+<li><b>6.0 · Selva</b> <span>31 de diciembre de 2026</span><p>Un mapa nuevo con tirolinas, otra forma de moverse y todo el arte rehecho.</p></li>
+<li><b>5.2 · Call of Dudu</b> <span>29 de diciembre de 2026</span><p>Nombre nuevo, disparos reales y un instalador para compartir el juego.</p></li>
+<!-- /log -->
+</ul>
+</div>
+
+<div class="shots">
+<button class="pause" type="button">Pausar los clips</button>
+<figure><video src="clips/tirolina.mp4" poster="clips/tirolina.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Un viaje en tirolina sobre el río del mapa Selva"></video><figcaption><h3>Nunca te quedes quieto</h3><p>Corre, deslízate, lánzate al suelo o cruza el mapa por el aire. Todo sin soltar el gatillo.</p></figcaption></figure>
+<figure><video src="clips/disparo.mp4" poster="clips/disparo.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Disparos con el DM-5 y su mira ACOG"></video><figcaption><h3>Cada arma se aprende</h3><p>El primer tiro va al centro. Los demás siguen un retroceso que puedes dominar.</p></figcaption></figure>
+<figure><video src="clips/boomdogs.mp4" poster="clips/boomdogs.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Tres perros corren hacia un enemigo y explotan"></video><figcaption><h3>Una buena racha lo cambia todo</h3><p>Encadena bajas sin morir y gana radar, blindaje, un bombardeo o tres perros con explosivos.</p></figcaption></figure>
+<figure><video src="clips/bombardeo.mp4" poster="clips/bombardeo.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Se marcan tres puntos en una tableta y caen las bombas"></video><figcaption><h3>Tú decides dónde cae</h3><p>Saca la tableta, marca tres puntos del mapa y aléjate.</p></figcaption></figure>
+<figure><video src="clips/killcam.mp4" poster="clips/killcam.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Repetición de una muerte desde los ojos del rival"></video><figcaption><h3>Cada muerte enseña algo</h3><p>Los 4 segundos anteriores, desde los ojos de tu rival. Pulsa una tecla y vuelve.</p></figcaption></figure>
+<figure><video src="clips/granada.mp4" poster="clips/granada.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Una granada rebota y elimina a un enemigo"></video><figcaption><h3>Nadie está a salvo en una esquina</h3><p>Las granadas rebotan de verdad: úsalas para sacar, cegar o quemar a quien se esconde.</p></figcaption></figure>
+</div>
+</section>
+
+<section id="instalar">
+<h2>Instalar</h2>
+<ol class="steps">
+<li><h3>Abre el instalador</h3><p>Windows mostrará un aviso azul porque el juego no tiene firma comercial. Pulsa <strong>Más información</strong> y <strong>Ejecutar de todas formas</strong>.</p></li>
+<li><h3>Elige una carpeta</h3><p>Todo el juego se copia ahí y en ningún otro sitio. No pide permisos de administrador.</p></li>
+<li><h3>Pulsa Jugar</h3><p>Las próximas veces, abre <strong>CallOfDudu.exe</strong> dentro de esa carpeta.</p></li>
+</ol>
+<p class="note"><strong>Para actualizar:</strong> desde la versión 6.1, pulsa <strong>Buscar actualizaciones</strong> en el menú. Si tienes una anterior, descarga esta e instálala en la misma carpeta. En ambos casos conservas tu progreso.</p>
+<p class="note"><strong>Para desinstalar:</strong> abre <strong>Desinstalar.exe</strong>, en la carpeta del juego. Quita el juego y nada más, y te pregunta si quieres conservar tu progreso.</p>
+</section>
+
+<section id="amigos">
+<h2>Jugar con amigos</h2>
+<ol class="steps">
+<li><h3>Crea la sala</h3><p>Pulsa <strong>Jugar por Internet</strong> y crea una partida. Ahí eliges mapa, modo, bots y reglas.</p></li>
+<li><h3>Comparte el código</h3><p>Aparece en la sala, con un botón para copiarlo.</p></li>
+<li><h3>Entran y listo</h3><p>Tus amigos escriben el código en su menú. Todos necesitan la misma versión.</p></li>
+</ol>
+</section>
+
+<section id="preguntas">
+<h2>Preguntas rápidas</h2>
+<div class="faq">
+<div><h3>¿Cómo lo desinstalo?</h3><p>Cierra el juego y abre <strong>Desinstalar.exe</strong>, en su carpeta. Borra solo los archivos del juego y lo poco que Windows guardó de él; los tuyos no se tocan. Tú decides si conservas tu progreso. En versiones anteriores a la 6.1, borra la carpeta.</p></div>
+<div><h3>¿Dónde está mi progreso?</h3><p>En la carpeta <strong>Progreso</strong>, junto al juego. Si la copias a otro equipo, te llevas tus skins, clases y opciones.</p></div>
+<div><h3>¿Por qué avisa Windows?</h3><p>Porque firmar un programa cuesta dinero cada año y este es gratis. Arriba, bajo el botón de descarga, está la huella del archivo para comprobar que es el original.</p></div>
+<div><h3>No puedo entrar a la sala</h3><p>Casi siempre es la versión: pulsa Buscar actualizaciones en los dos equipos. Si persiste, crea la sala de nuevo y comparte el código nuevo.</p></div>
+<div><h3>Me va lento</h3><p>En Opciones, Gráficos, baja la calidad y luego la escala de render. Es lo que más ayuda.</p></div>
+<div><h3>¿Tiene relación con Call of Duty?</h3><p>Ninguna. Es un proyecto personal, con nombres, modelos y mapas propios.</p></div>
+</div>
+</section>
 
 <details>
 <summary>Cómo está hecho</summary>
-
-<h2>Disparos justos con ping alto</h2>
+<h3>Disparos justos con ping alto</h3>
 <p>El jugador ve a sus rivales en el pasado. Al disparar, el servidor retrocede la física hasta lo que veía el tirador y lanza ahí el rayo. Medido contra un blanco a 16 m que se mueve a 5 m/s, con latencia simulada:</p>
 <div class="scroll"><table>
 <tr><th>Ping</th><th>Desfase del blanco</th><th>Impactos vistos</th><th>Confirmados</th></tr>
@@ -117,39 +240,48 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 56px;colo
 </table></div>
 <p>Con 249 ms, tras ampliar el margen de compensación, también se confirman 120 de 121.</p>
 
-<h2>Un solo camino para personas y bots</h2>
-<p>Jugar contra bots ya es jugar online: un servidor y un cliente conviven en el mismo proceso. Los bots producen las mismas órdenes que una persona y comparten velocidad, munición, retroceso y visión. El humo también los ciega.</p>
+<h3>Un solo camino para personas y bots</h3>
+<p>Jugar contra bots ya es jugar online: un servidor y un cliente conviven en el mismo proceso. Los bots producen las mismas órdenes que una persona y comparten velocidad, munición, retroceso, visión y oído. El humo también los ciega.</p>
+
+<h3>Arte que sale del código</h3>
+<p>Los soldados, las armas y la vegetación se modelan con scripts de Blender. Un shader HLSL propio les da desgaste en las aristas, suciedad y relieve, y un volumen por mapa guarda la luz rebotada.</p>
 <div class="two">
-<figure><img src="img/dogs1.jpg" alt="Tres perros con explosivos corren hacia un enemigo"><figcaption>BoomDogs, racha de siete bajas: persiguen, muerden y explotan al caer.</figcaption></figure>
-<figure><img src="img/tablet.jpg" alt="Tableta con el mapa y puntos de bombardeo"><figcaption>El bombardeo se marca en un mapa que el jugador saca del bolsillo.</figcaption></figure>
+<figure><img src="img/superficies.jpg" width="1600" height="536" loading="lazy" alt="Las capas del shader de superficies, una por una"><figcaption>El mismo rincón, capa a capa.</figcaption></figure>
+<figure><img src="img/arma.jpg" width="1600" height="900" loading="lazy" alt="Pantalla de elección de arma con el DM-5 en 3D, sus estadísticas y sus skins"><figcaption>El arma se gira con el ratón antes de elegirla.</figcaption></figure>
 </div>
 
-<h2>Arte que sale del código</h2>
-<div class="cards">
-<div><h3>Superficies</h3><p>Shader HLSL propio con proyección triplanar, aristas gastadas, suciedad y relieve sin normal maps.</p></div>
-<div><h3>Luz horneada</h3><p>Un volumen por mapa guarda el cielo visible y la luz rebotada. Llega a la geometría de Entities Graphics, donde los lightmaps no llegan.</p></div>
-<div><h3>Cuerpos</h3><p>Pasos plantados e IK de dos huesos. Responden a cualquier velocidad, dirección o postura.</p></div>
-</div>
-<div class="two" style="margin-top:28px">
-<figure><img src="img/gun7.jpg" alt="Francotirador con skin de diamante en primera persona"><figcaption>SR-10 con la skin de diamante, la última de diez.</figcaption></figure>
-<figure><img src="img/class4.jpg" alt="Pantalla de skins de la clase"><figcaption>Las skins se desbloquean con bajas; a la cabeza cuentan doble.</figcaption></figure>
+<h3>Una interfaz con reglas</h3>
+<p>Letra, iconos y placas son propios. Naranja significa acción, azul y rojo son los equipos, dorado es lo que te has ganado. Cada pantalla se comprueba en 16:9, 4:3, 5:4 y ultrapanorámico, y ninguna información depende solo del color.</p>
+<div class="two">
+<figure><img src="img/sala.jpg" width="1600" height="900" loading="lazy" alt="Sala con los ajustes de la partida y los dos equipos"><figcaption>La sala: mapa, reglas y equipos en una sola vista.</figcaption></figure>
+<figure><img src="img/clases.jpg" width="1600" height="900" loading="lazy" alt="Pantalla de clases con armas, arrojadizos y rachas"><figcaption>Una clase se entiende de un vistazo.</figcaption></figure>
 </div>
 
-<h2>Qué se puede jugar</h2>
-<p>Once armas, seis arrojadizos con físicas propias, seis rachas, tres mapas y dos modos. Hay salas por Internet con código, red local, reconexión y repetición de cada muerte desde los ojos del rival.</p>
-<figure><img src="img/class0.jpg" alt="Editor de clases con ocho armas primarias"><figcaption>Cada clase combina armas, arrojadizos, rachas y skins.</figcaption></figure>
-
-<h2>Cómo se comprueba</h2>
-<p>109 tests automáticos cubren daño, físicas, rachas, sala y progreso, y verifican con rayos que nadie aparezca a la vista de un rival. Las partidas se prueban además con dos procesos reales.</p>
+<h3>Cómo se comprueba</h3>
+<p><!-- tests -->155<!-- /tests --> tests automáticos cubren daño, físicas, rachas, sala, progreso y actualizaciones, y verifican con rayos que nadie aparezca a la vista de un rival. Las partidas se prueban además con dos procesos reales.</p>
 </details>
 
 <details id="actualizaciones">
 <summary>Todas las actualizaciones</summary>
 <!-- history -->
 <article class="update">
+<img src="img/updates/6.1.jpg" width="1280" height="720" loading="lazy" alt="Captura de la actualización 6.1 Interfaz">
+<h3>6.1 · Interfaz</h3>
+<p class="soft">Versión actual · 31 de diciembre de 2026</p>
+<p>Interfaz de guerra moderna con letra propia, y un botón que actualiza el juego.</p>
+<ul><li>Modo Gun Game: cada baja te da un arma nueva, hasta el cuchillo</li><li>Pantalla de partida curva, como un visor, y mapa con la M</li><li>Repetición de los 4 segundos antes de morir, y 3 para cambiar de clase al volver</li><li>Aviso de daño con dirección: azul en el blindaje, rojo en la salud</li><li>Al terminar ves a tu némesis, a quién dominaste y el detalle por arma</li><li>DM-5 con mira ACOG, escopetas más fuertes y cuchillo más veloz</li></ul>
+</article>
+<article class="update">
+<img src="img/updates/6.0.jpg" width="1600" height="900" loading="lazy" alt="Captura de la actualización 6.0 Selva">
+<h3>6.0 · Selva</h3>
+<p class="soft">31 de diciembre de 2026</p>
+<p>Un mapa nuevo con tirolinas, otra forma de moverse y todo el arte rehecho.</p>
+<ul><li>Mapa Selva: río, puentes, cabañas y tirolinas</li><li>Pasos que se oyen y se ven en el minimapa, y saltos que cansan</li><li>Cuchillo, golpe con el arma y armas que caen al suelo</li><li>Soldados, armas, manos y mapas modelados de nuevo</li><li>Música, sonidos de menú y cuatro niveles de calidad gráfica</li></ul>
+</article>
+<article class="update">
 <img src="img/updates/5.2.jpg" width="1600" height="900" loading="lazy" alt="Captura de la actualización 5.2 Call of Dudu">
 <h3>5.2 · Call of Dudu</h3>
-<p class="soft">Versión actual · 29 de diciembre de 2026</p>
+<p class="soft">29 de diciembre de 2026</p>
 <p>Nombre nuevo, disparos reales y un instalador para compartir el juego.</p>
 <ul><li>El juego pasa a llamarse Call of Dudu</li><li>Disparos y explosiones hechos con grabaciones reales</li><li>Instalador portátil: una carpeta y nada más</li><li>Opciones, clases y progreso guardados junto al juego</li><li>Novedades en el menú y página de descarga</li></ul>
 </article>
@@ -212,22 +344,27 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 56px;colo
 <!-- /history -->
 </details>
 </main>
-<footer><div class="in">Unity 6.6, Netcode for Entities, URP, UI Toolkit y Unity Relay. Nombres, modelos y mapas propios.</div></footer>
+<footer class="row"><p>Hecho con Unity 6.6, Netcode for Entities, URP, UI Toolkit, Unity Relay y Blender.</p><p>Los disparos y explosiones usan grabaciones de The Free Firearm Sound Library, de dominio público.</p></footer>
+</div>
 <script>
 // The link at the top opens the history before jumping to it.
 const news = document.getElementById("actualizaciones");
 const showNews = () => { if (location.hash === "#actualizaciones") { news.open = true; news.scrollIntoView(); } };
 addEventListener("hashchange", showNews);
-document.querySelector(".news").addEventListener("click", () => setTimeout(showNews));
+document.querySelectorAll('a[href="#actualizaciones"]').forEach(a => a.addEventListener("click", () => setTimeout(showNews)));
 showNews();
 
-// Clips play only while visible, and stay still for people who prefer less motion.
-const clips = document.querySelectorAll('video');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) clips.forEach(v => { v.controls = true; });
-else {
-  const seen = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? e.target.play().catch(error => { if (error.name === "NotAllowedError") e.target.controls = true; }) : e.target.pause()), { threshold: 0.3 });
-  clips.forEach(v => seen.observe(v));
-}
+// Clips play only while visible, one button stops them all, and they start still for people who prefer less motion.
+const clips = document.querySelectorAll("video"), pause = document.querySelector(".pause"), visible = new Set();
+let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const update = () => {
+  pause.textContent = playing ? "Pausar los clips" : "Reproducir los clips";
+  clips.forEach(v => playing && visible.has(v) ? v.play().catch(error => { if (error.name === "NotAllowedError") v.controls = true; }) : v.pause());
+};
+pause.addEventListener("click", () => { playing = !playing; update(); });
+const seen = new IntersectionObserver(list => { list.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)); update(); }, { threshold: 0.3 });
+clips.forEach(v => seen.observe(v));
+update();
 </script>
 </body>
 </html>
